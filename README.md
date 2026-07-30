@@ -5,7 +5,7 @@ Two writing modes for Claude Code, one repo.
 - **terse**: compressed chat replies. Fragments, no filler, full technical accuracy. For reading answers faster and spending fewer output tokens.
 - **ste**: ASD-STE100 Simplified Technical English for authored prose (docs, PR descriptions, error messages, release notes). For removing AI slop from things other people read. Verified by a deterministic linter, not vibes.
 
-The two never overlap: terse is chat-only and hard-banned from authored artifacts, ste is artifact-only.
+The two never overlap: terse is chat-only and hard-banned from authored artifacts, the `/ste` skill is artifact-only. The `ste` output style is the exception: it applies the flavored STE ruleset to chat replies for sessions where you want precision over compression. Terse and STE are mutually exclusive (terse drops articles, STE mandates them), so pick one per session.
 
 ## Install
 
@@ -24,6 +24,7 @@ Symlinks into `~/.claude/` (skills, output style, linter) and creates `~/.claude
 | `/terse lite\|full\|ultra` | Pick the compression level |
 | `/terse off` | Back to normal |
 | `/output-style terse` | Persistent terse mode (survives without re-invoking the skill) |
+| `/output-style ste` | Persistent STE-flavored replies: plain and precise, clarity over compression |
 | `/ste <file>` | Rewrite a prose file into Simplified Technical English, lint before and after, report the delta |
 | `/ste strict <target>` | Full STE: procedures, runbooks, error messages |
 | `/ste flavored <target>` | Relaxed dictionary for READMEs and PR text (default) |
