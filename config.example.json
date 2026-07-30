@@ -1,0 +1,9 @@
+{
+  "terse": {
+    "defaultLevel": "lite"
+  },
+  "ste": {
+    "defaultMode": "flavored",
+    "lintThreshold": 2.0
+  }
+}
